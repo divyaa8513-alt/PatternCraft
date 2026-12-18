@@ -1,0 +1,6 @@
+{
+  "name": "PatternCraft",
+  "description": "Beginner-friendly tailoring and pattern-drafting studio with interactive 2D architectural blueprints, 3D garment drape preview, AI design adaptation, and printable PDF guides.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
