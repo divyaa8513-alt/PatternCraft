@@ -12,10 +12,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.3.1'
-      - run: |
+      - name: Build APK
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           PROJECT_DIR=$(dirname $(find . -name "settings.gradle*" | head -n 1))
           cd "$PROJECT_DIR"
-          gradle assembleDebug
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          touch .env.example .env
+          gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: PatternCraft-APK
